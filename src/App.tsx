@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import type { FormEvent } from 'react';
 import { Heart, MapPin, Search, PawPrint, Plus, ShieldCheck } from 'lucide-react';
 import { animals, type AnimalStatus } from './data/animals';
 
@@ -15,7 +16,7 @@ export default function App() {
     `${a.name} ${a.species} ${a.neighborhood}`.toLowerCase().includes(query.toLowerCase())
   ), [records, filter, query]);
 
-  function submitRecord(event: React.FormEvent<HTMLFormElement>) {
+ function submitRecord(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const status = String(form.get('status')) as AnimalStatus;
@@ -59,3 +60,4 @@ export default function App() {
     {showForm && <div className="modal-backdrop" role="presentation" onMouseDown={e => {if(e.target===e.currentTarget)setShowForm(false)}}><form className="modal" onSubmit={submitRecord}><button type="button" className="close" onClick={() => setShowForm(false)}>×</button><span className="eyebrow">PARTICIPE DA REDE</span><h2>Novo registro</h2><label>Nome ou identificação<input name="name" required placeholder="Ex.: Amiguinho"/></label><div className="form-row"><label>Espécie<select name="species"><option>Cão</option><option>Gato</option></select></label><label>Situação<select name="status"><option>Perdido</option><option>Encontrado</option><option>Adoção</option><option>Ajuda</option></select></label></div><label>Bairro ou região<input name="neighborhood" required placeholder="Ex.: Ininga"/></label><label>Descrição<textarea name="description" required rows={3} placeholder="Descreva o animal ou a situação"/></label><button className="primary" type="submit">Adicionar ao protótipo</button><small>Não informe telefone, endereço residencial ou outros dados pessoais.</small></form></div>}
   </main>;
 }
+
